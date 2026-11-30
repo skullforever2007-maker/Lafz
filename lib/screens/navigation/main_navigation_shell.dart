@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
+import '../cards/flashcards_screen.dart';
 import '../home/home_screen.dart';
 import '../profile/profile_screen.dart';
+import '../speech/speech_screen.dart';
 
 class MainNavigationShell extends StatefulWidget {
   final String userName;
@@ -22,6 +24,8 @@ class MainNavigationShell extends StatefulWidget {
 class _MainNavigationShellState extends State<MainNavigationShell> {
   int _selectedNavIndex = 0;
 
+  void _goHome() => setState(() => _selectedNavIndex = 0);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,16 +35,8 @@ class _MainNavigationShellState extends State<MainNavigationShell> {
         index: _selectedNavIndex,
         children: [
           HomeScreenBody(userName: widget.userName),
-          _buildPlaceholderTab(
-            title: 'LafzQuest Decks',
-            subtitle: '24 flashcards due for spaced repetition review',
-            icon: Icons.article_rounded,
-          ),
-          _buildPlaceholderTab(
-            title: 'Lab-e-Bayan',
-            subtitle: 'Practice Urdu pronunciation & conversational fluency',
-            icon: Icons.mic_rounded,
-          ),
+          FlashcardsScreenBody(onBack: _goHome),
+          SpeechScreenBody(onBack: _goHome),
           _buildPlaceholderTab(
             title: 'Chasma-e-Lafz',
             subtitle: 'Point your camera at Urdu text for instant translation',
