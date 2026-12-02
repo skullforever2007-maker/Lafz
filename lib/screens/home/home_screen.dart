@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/painters/architectural_painters.dart';
+import '../games/word_hunt/word_hunt_levels_screen.dart';
 
 class HomeScreenBody extends StatefulWidget {
   final String userName;
@@ -81,7 +82,16 @@ class _HomeScreenBodyState extends State<HomeScreenBody> {
               const SizedBox(height: 16),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: _buildWordQuestBanner(),
+                child: GestureDetector(
+                  onTap:(){
+                    Navigator.push(
+                      context,MaterialPageRoute(
+                      builder:(_) => const WordHuntLevelsScreen(),
+                    ),
+                    );
+                  },
+                  child: _buildWordQuestBanner(),
+                ),
               ),
             ],
           ),

@@ -1,0 +1,57 @@
+The 3 files
+word_hunt_data.dart: the brain. It holds the levels, the word lists, the grid generator, and the saved stars and XP.
+word_hunt_levels_screen.dart: the level picker.
+word_hunt_game_screen.dart: the game itself.
+Main things, in order
+
+1. Levels and difficulty
+
+There are 7 levels across 3 difficulties: Easy (4×4), Medium (6×6), Hard (8×8).
+Each level has a theme (Feelings, Family, Nature...) and 3 to 6 words.
+Harder levels allow more directions: Easy is right-to-left and downward, Medium adds diagonals, Hard adds backwards and upward.
+
+2. Unlocking
+
+Level 1 is open. Every other level unlocks when you finish the one before it (at least 1 star).
+Locked levels are grey with a lock icon. The current level has a gold border.
+
+3. Grid generation
+
+When a level opens, the app places the words in the grid (longest first), allowing crossings only where letters match.
+Empty cells are filled with random Urdu letters.
+It's seeded by level number, so the same level always gives the same grid.
+
+4. Playing: drag to select
+
+Put your finger on a letter and drag in a straight line (horizontal, vertical or diagonal).
+Selected cells turn gold. When you lift your finger, the app reads the letters and checks them against the word list, forwards and backwards.
+Correct: the cells take a permanent pastel color, and the word chip turns green with the Urdu spelling and a strike-through.
+Wrong: the selection flashes red for a moment and clears.
+
+5. Hints and XP penalty
+
+The Hint button highlights the first letter of an unfound word for 2 seconds.
+Each hint costs 10 XP. The header shows your live potential XP going down as you use hints.
+Only one hint can be active at a time, so you can't be charged twice for the same one.
+
+6. Stars
+
+0 hints → 3 stars
+1 or 2 hints → 2 stars
+3 or more hints → 1 star
+
+7. XP calculation
+
+Level reward = 20 XP per word + 10 XP per star.
+Final XP = level reward minus hint penalty (never below 0).
+Example (3 words, 2 hints): 60 + 20 = 80, minus 20 = +60 XP.
+
+8. Completion
+
+The timer stops and a "Well done!" dialog shows the stars, a breakdown (level reward, hints used, total), and the time.
+Tapping Done returns to the level screen, where stars appear, the next level unlocks, and the XP total updates.
+
+Current limitations
+Progress and XP reset when the app restarts (stored in memory only).
+Game XP isn't connected to the Home screen's XP bar yet.
+No sound, no text-to-speech, and no "add to flashcards" yet.
